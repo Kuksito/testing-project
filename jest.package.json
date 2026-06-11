@@ -1,0 +1,28 @@
+{
+    "name": "test-runners",
+    "version": "1.0.0",
+    "type": "module",
+    "compilerOptions": {
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "target": "ES2020",
+        "allowJs": true,
+        "checkJs": false
+    },
+    "exclude": [
+        "node_modules",
+        "dist"
+    ],
+    "description": "",
+    "main": "sum.test.js",
+    "scripts": {
+        "test": "jest",
+        "watch": "jest --watch *.js"
+    },
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "babel-jest": "^30.4.1",
+        "jest": "^30.4.2"
+    }
+}
