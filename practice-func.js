@@ -56,7 +56,20 @@ export function caesarCipher(str, num) {
 
   const indexes = word.map((letter) => alphabet.indexOf(letter));
   const newIndexes = indexes.map((index) => index + num);
-  const newWord = newIndexes.map((index) => alphabet[index]).join("");
+  const newWord = newIndexes
+    .map((index) => {
+      if (index == 26) {
+        index = 0;
+      }
+      if (index == 27) {
+        index = 1;
+      }
+      if (index == 28) {
+        index = 2;
+      } else index;
+      return alphabet[index];
+    })
+    .join("");
 
   return newWord;
 }
