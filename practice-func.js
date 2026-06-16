@@ -52,6 +52,35 @@ export function caesarCipher(str, num) {
     "z",
   ];
 
+  const upperCaseAlphabet = [];
+
+  upperCaseAlphabet[127] = "A";
+  upperCaseAlphabet[128] = "B";
+  upperCaseAlphabet[129] = "C";
+  upperCaseAlphabet[130] = "D";
+  upperCaseAlphabet[131] = "E";
+  upperCaseAlphabet[132] = "F";
+  upperCaseAlphabet[133] = "G";
+  upperCaseAlphabet[134] = "H";
+  upperCaseAlphabet[135] = "I";
+  upperCaseAlphabet[136] = "J";
+  upperCaseAlphabet[137] = "K";
+  upperCaseAlphabet[138] = "L";
+  upperCaseAlphabet[139] = "M";
+  upperCaseAlphabet[140] = "N";
+  upperCaseAlphabet[141] = "O";
+  upperCaseAlphabet[142] = "P";
+  upperCaseAlphabet[143] = "Q";
+  upperCaseAlphabet[144] = "R";
+  upperCaseAlphabet[145] = "S";
+  upperCaseAlphabet[146] = "T";
+  upperCaseAlphabet[147] = "U";
+  upperCaseAlphabet[148] = "V";
+  upperCaseAlphabet[149] = "W";
+  upperCaseAlphabet[150] = "X";
+  upperCaseAlphabet[151] = "Y";
+  upperCaseAlphabet[152] = "Z";
+
   const asciiObjects = [];
   let currentIndex = 30;
 
@@ -70,22 +99,24 @@ export function caesarCipher(str, num) {
   let word = String(str).split("");
 
   const indexes = word.map((letter) => {
+    if (letter !== letter.toLowerCase()) {
+      return upperCaseAlphabet.indexOf(letter);
+    }
     if (/[a-zA-Z]/.test(letter)) {
       return alphabet.indexOf(letter);
     } else {
       return asciiObjects.indexOf(letter);
     }
   });
-  console.log(indexes);
+
   const newIndexes = indexes.map((index) => {
-    if (index >= 0 && index <= 25) {
+    if ((index >= 0 && index <= 25) || (index >= 127 && index <= 152)) {
       return index + num;
     } else {
       return index;
     }
   });
 
-  console.log(newIndexes);
   const newWord = newIndexes
     .map((index) => {
       if (index == 26) {
@@ -96,18 +127,25 @@ export function caesarCipher(str, num) {
       }
       if (index == 28) {
         index = 2;
+      }
+      if (index == 153) {
+        index = 127;
+      }
+      if (index == 154) {
+        index = 128;
+      }
+      if (index == 155) {
+        index = 129;
       } else index;
-      return [alphabet[index], asciiObjects[index]];
+      return [alphabet[index], asciiObjects[index], upperCaseAlphabet[index]];
     })
     .flat()
     .join("");
 
-  console.log(newWord);
-
   return newWord;
 }
 
-export function annalyzeArray(arr) {
+export function analyzeArray(arr) {
   const min = Math.min(...arr);
   const max = Math.max(...arr);
   const average = Math.round(
@@ -121,7 +159,6 @@ export function annalyzeArray(arr) {
     length,
   };
 
-  console.log(object);
   return object;
 }
 
